@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .img1 {
+            width: 200px;
+            /* height: 200px; */
+        }
+.son {
+  width: 200px;
+            height: 110px;
+            border: pink 20px solid;
+            border-radius: 10%;
+            overflow: hidden;
+            
+}
+        .img2 {
+            width: 200px;
+
+            background-repeat: repeat;
+        }
+        button {
+            margin-top: 10px;
+            background-color: skyblue;
+            border-radius: 20%;
+            border: blue 2px solid;
+            color: blue;
+            font-weight: bold;
+            width: 50px;
+            
+        }
+        .box {
+            display: grid;
+            justify-items: center;
+        }
+        button:hover {
+            background-color: rgb(87, 125, 140);
+        }
+        button:active {
+            background-color: rgb(87, 125, 140);
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <img class='img1' src="./images/1.png">
+    <div class="box">
+            <div class="son"><img class='img2' src="./images/1.png" title="维尼熊"></div>
+            
+            <button>随机</button>
+    </div>
+
+    <script>
+        const arr = [{
+            name: '维尼熊',
+            url: './images/1.png'
+        }, {
+            name: '小鸡',
+            url: './images/4.png'
+        }, {
+            name: '女人',
+            url: './images/5.png'
+        }, {
+            name: '彩虹熊',
+            url: './images/2.png'
+        }, {
+            name: '大头照',
+            url: './images/3.png'
+        }]
+        function getRandom(n, m) {
+            return Math.floor(Math.random() * (m - n + 1)) + n;
+        }
+        // const img1 = document.querySelector('.img1');
+        // const randomNum = getRandom(1,5);
+        // img1.src = `./images/${randomNum}.png`
+        const img2 = document.querySelector('.img2');
+
+
+
+        const btn = document.querySelector('button')
+
+        btn.addEventListener('click', function () {
+
+            const randomNum2 = getRandom(0, arr.length - 1);
+            if (arr.length == 0) {
+                alert("没有图片了")
+                return
+            }
+            // const img1 = document.querySelector('.img1');
+            // const randomNum = getRandom(1, 5);
+            // img1.src = `./images/${randomNum}.png`
+            img2.src = arr[randomNum2].url
+            img2.title = arr[randomNum2].name
+            arr.splice(randomNum2, 1)
+            console.log(arr);
+
+        })
+
+    </script>
+</body>
+
+</html>

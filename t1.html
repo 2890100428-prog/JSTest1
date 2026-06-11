@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        span {
+            width: 50px;
+            height: 20px;
+            border: hotpink 1px solid;
+            display: inline-block; 
+            font-size: 10px;
+            background-color: pink;
+            /* margin: 0 auto; */
+        }
+    </style>
+</head>
+
+<body>
+    <div class="jiu"></div>
+    <script>
+        // let a = 1;
+        // let b = Number(prompt("请输入一个数字"));
+
+        // document.write(a+b); 
+        let sum = 0
+        for (let i = 0; i < 11; i++) {
+            if (i % 2 == 0) {
+                sum += i
+            }
+        }
+        document.write(sum + "<br>")
+
+        let arr = [1, 2, 3, 4, 5]
+        for (let i = 0; i <= arr.length - 1; i++) {
+            document.write(arr[i] + "<br>")
+        }
+
+        for (let i = 1; i < 4; i++) {
+            document.write(`第${i}天<br>`)
+            for (let j = 1; j < 6; j++) {
+                document.write(`记住个${j}单词<br>`)
+            }
+        }
+        // let row = Number(prompt("请输入行数"))
+        // for (let i = 1; i < row+1;i++){
+        //     for (let j = 1; j < i+1; j++){
+        //         document.write(`★`)
+        //     }
+        //     document.write(`<br>`)
+        // }
+
+        // let row2 = Number(prompt("请输入行数"))
+        for (i = 1; i <=9; i++) {
+            for (j = 1; j <= i; j++) {
+                document.write(`<span>${j}*${i}=${j * i}</span> `)
+            }
+            document.write(`<br>`)
+        }
+    </script>
+</body>
+
+</html>

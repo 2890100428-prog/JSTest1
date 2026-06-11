@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div class="box">
+        <div class="items">小明</div>
+        <button class="start">开始</button>
+        <button class="stop">停止</button>
+    </div>
+    <script>
+        let timeId = 0
+        let random = 0
+        const arr = ['小明', '小红', '小刚', '小华', '小李']
+        const items = document.querySelector('.items');
+        const startBtn = document.querySelector('.start');
+        const stopBtn = document.querySelector('.stop');
+        startBtn.addEventListener('click', function () {
+            timeId = setInterval(function () {
+                random = parseInt(Math.random() * arr.length);
+                items.innerHTML = arr[random];
+            }, 50)
+
+            if (arr.length === 1) {
+                // clearInterval(timeId);
+                // items.innerHTML = '没有人了';
+                startBtn.disabled = true;
+                stopBtn.disabled = true;
+            }
+        })
+        stopBtn.addEventListener('click', function () {
+            clearInterval(timeId);
+            arr.splice(random, 1)
+            console.log(arr);
+        })
+    </script>
+</body>
+
+</html>
